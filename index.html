@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movie & Meal Matcher</title>
+    <link rel="stylesheet" href="src/style.css">
+  </head>
+  <body>
+    <header>
+      <h1>🎬 Movie & Meal Matcher 🍽️</h1>
+      <p>¿No sabes qué ver ni qué comer? Nosotros decidimos por ti.</p>
+    </header>
+
+    <main>
+        <div class="controls">
+    <h2>¿Qué tipo de noche quieres?</h2>
+    <div class="mood-container">
+      <button class="mood-btn" data-genre="28" data-category="Beef">💥 Acción y Carne</button>
+      <button class="mood-btn" data-genre="35" data-category="Dessert">😂 Comedia y Postre</button>
+      <button class="mood-btn" data-genre="27" data-category="Chicken">👻 Terror y Pollo</button>
+      <button class="mood-btn" data-genre="10749" data-category="Pasta">❤️ Romance y Pasta</button>
+      
+      <button id="get-match" class="random-btn">🎲 ¡Sorpréndeme! (Azar)</button>
+    </div>
+  </div>
+
+      <section id="results-container">
+        <div id="movie-card" class="card"></div>
+        <div id="meal-card" class="card"></div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

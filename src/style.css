@@ -1,0 +1,234 @@
+/* --- 1. Variables Globales (Colores y Fuentes) --- */
+:root {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  
+  /* Paleta "Cine Nocturno" */
+  --bg-color: #0f0f0f; /* Casi negro */
+  --card-bg: #1e1e1e;   /* Gris oscuro para tarjetas */
+  --border-color: #333;
+  --text-primary: #ffffff;
+  --text-secondary: #aaaaaa;
+  
+  /* Acentos (Rojo y Amarillo de comida) */
+  --accent-red: #e50914; /* Rojo Netflix */
+  --accent-yellow: #f5c518; /* Amarillo IMDB */
+  --btn-hover: #b20710;
+}
+
+/* --- 2. Reseteo y Estilos Base --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.5;
+  padding: 1rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+header h1 {
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+}
+
+header p {
+  color: var(--text-secondary);
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+/* --- 3. Controles (Los Botones de Mood) --- */
+.controls {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.controls h2 {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.mood-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Botones de Mood (Redondos y con borde rojo) */
+.mood-btn {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 2px solid var(--accent-red);
+  padding: 10px 22px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.mood-btn:hover {
+  background-color: rgba(229, 9, 20, 0.1); /* Efecto sutil */
+  transform: translateY(-2px);
+}
+
+/* Botón de Sorpréndeme (Rojo Sólido y más grande) */
+.random-btn {
+  background-color: var(--accent-red);
+  color: white;
+  border: none;
+  padding: 15px 35px;
+  border-radius: 30px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 15px;
+  box-shadow: 0 4px 15px rgba(229, 9, 20, 0.4);
+  transition: background-color 0.3s;
+}
+
+.random-btn:hover {
+  background-color: var(--btn-hover);
+}
+
+/* --- 4. Contenedor de Resultados (Responsive) --- */
+/* Mobile First: Por defecto es una columna vertical */
+#results-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+/* Las Tarjetas (Cards) */
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+}
+
+/* Títulos dentro de las tarjetas */
+.card-content h2 {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+/* Títulos secundarios (como Ingredientes) */
+.card-content h3 {
+  font-size: 1.1rem;
+  color: var(--accent-yellow);
+  margin: 1.2rem 0 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Etiquetas (Badge) */
+.badge {
+  display: inline-block;
+  background-color: #333;
+  color: var(--text-secondary);
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+/* Imágenes Principales */
+.main-img {
+  width: 100%;
+  max-width: 100%; /* Se adapta al contenedor */
+  height: auto;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto 1rem;
+  border: 1px solid var(--border-color);
+}
+
+/* Listas (Ingredientes) */
+ul {
+  list-style-type: none; /* Quitamos los puntitos */
+  margin-bottom: 1rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 10px;
+}
+
+li {
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+}
+
+li::before {
+  content: "👉"; /* Un emoji como viñeta */
+  margin-right: 10px;
+}
+
+/* Párrafos (Sinopsis/Instrucciones) */
+p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+strong {
+  color: var(--text-primary);
+}
+
+/* Botón de Receta Completa */
+.recipe-btn {
+  background-color: transparent;
+  color: var(--accent-yellow);
+  border: 2px solid var(--accent-yellow);
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 100%;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.recipe-btn:hover {
+  background-color: var(--accent-yellow);
+  color: #000;
+}
+
+/* --- 5. Breakpoint para PC (Desktop) --- */
+/* Cuando la pantalla mide 768px o más */
+@media (min-width: 768px) {
+  body {
+    padding: 2rem;
+  }
+  
+  /* Cambiamos el contenedor a fila (row) para tener 2 columnas */
+  #results-container {
+    flex-direction: row;
+    align-items: flex-start; /* Evita que las tarjetas tengan alturas raras */
+  }
+  
+  .card {
+    flex: 1; /* Cada tarjeta ocupa la mitad */
+  }
+}
