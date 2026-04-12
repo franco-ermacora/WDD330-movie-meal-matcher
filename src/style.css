@@ -3,15 +3,15 @@
   font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   
   /* Paleta "Cine Nocturno" */
-  --bg-color: #0f0f0f; /* Casi negro */
-  --card-bg: #1e1e1e;   /* Gris oscuro para tarjetas */
+  --bg-color: #0f0f0f; 
+  --card-bg: #1e1e1e;   
   --border-color: #333;
   --text-primary: #ffffff;
   --text-secondary: #aaaaaa;
   
-  /* Acentos (Rojo y Amarillo de comida) */
-  --accent-red: #e50914; /* Rojo Netflix */
-  --accent-yellow: #f5c518; /* Amarillo IMDB */
+  /* Acentos */
+  --accent-red: #e50914; 
+  --accent-yellow: #f5c518; 
   --btn-hover: #b20710;
 }
 
@@ -45,21 +45,30 @@ header p {
   color: var(--text-secondary);
 }
 
-h2 {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
-}
-
-/* --- 3. Controles (Los Botones de Mood) --- */
+/* --- 3. Mood Groups & Containers --- */
 .controls {
   text-align: center;
   margin-bottom: 2rem;
 }
 
-.controls h2 {
-  font-size: 1.2rem;
-  color: var(--text-secondary);
-  margin-bottom: 1rem;
+.mood-group {
+  margin-bottom: 2.5rem;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  border: 1px solid rgba(229, 9, 20, 0.2);
+}
+
+.mood-group h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  color: var(--accent-red);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-left: 4px solid var(--accent-red);
+  padding-left: 10px;
+  text-align: left;
 }
 
 .mood-container {
@@ -67,11 +76,11 @@ h2 {
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  max-width: 700px;
+  max-width: 800px;
   margin: 0 auto;
 }
 
-/* Botones de Mood (Redondos y con borde rojo) */
+/* Botones de Mood */
 .mood-btn {
   background-color: transparent;
   color: var(--text-primary);
@@ -80,23 +89,23 @@ h2 {
   border-radius: 25px;
   cursor: pointer;
   font-weight: bold;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   transition: all 0.3s ease;
 }
 
 .mood-btn:hover {
-  background-color: rgba(229, 9, 20, 0.1); /* Efecto sutil */
+  background-color: rgba(229, 9, 20, 0.1);
   transform: translateY(-2px);
 }
 
-/* Botón de Sorpréndeme (Rojo Sólido y más grande) */
+/* Botón de Sorpréndeme */
 .random-btn {
   background-color: var(--accent-red);
   color: white;
   border: none;
   padding: 15px 35px;
   border-radius: 30px;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   font-weight: bold;
   cursor: pointer;
   width: 100%;
@@ -109,8 +118,7 @@ h2 {
   background-color: var(--btn-hover);
 }
 
-/* --- 4. Contenedor de Resultados (Responsive) --- */
-/* Mobile First: Por defecto es una columna vertical */
+/* --- 4. Resultados e Imágenes --- */
 #results-container {
   display: flex;
   flex-direction: column;
@@ -118,7 +126,6 @@ h2 {
   margin-top: 1rem;
 }
 
-/* Las Tarjetas (Cards) */
 .card {
   background-color: var(--card-bg);
   border: 1px solid var(--border-color);
@@ -127,14 +134,21 @@ h2 {
   box-shadow: 0 4px 20px rgba(0,0,0,0.6);
 }
 
-/* Títulos dentro de las tarjetas */
+.main-img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto 1rem;
+  border: 1px solid var(--border-color);
+}
+
+/* --- 5. Tipografía y Listas --- */
 .card-content h2 {
   font-size: 1.6rem;
   margin-bottom: 1rem;
-  color: var(--text-primary);
 }
 
-/* Títulos secundarios (como Ingredientes) */
 .card-content h3 {
   font-size: 1.1rem;
   color: var(--accent-yellow);
@@ -143,61 +157,55 @@ h2 {
   letter-spacing: 1px;
 }
 
-/* Etiquetas (Badge) */
 .badge {
   display: inline-block;
-  background-color: #333;
-  color: var(--text-secondary);
+  background-color: var(--accent-red);
+  color: white;
   padding: 4px 10px;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
+  font-weight: bold;
   border-radius: 4px;
   margin-bottom: 10px;
+  text-transform: uppercase;
 }
 
-/* Imágenes Principales */
-.main-img {
-  width: 100%;
-  max-width: 100%; /* Se adapta al contenedor */
-  height: auto;
+.ingredient-list {
+  text-align: left;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 15px;
   border-radius: 8px;
-  display: block;
-  margin: 0 auto 1rem;
-  border: 1px solid var(--border-color);
+  margin: 1rem 0;
+  list-style: none;
 }
 
-/* Listas (Ingredientes) */
-ul {
-  list-style-type: none; /* Quitamos los puntitos */
-  margin-bottom: 1rem;
-  border-top: 1px solid var(--border-color);
-  padding-top: 10px;
-}
-
-li {
-  padding: 8px 0;
-  border-bottom: 1px solid rgba(255,255,255,0.05);
+.ingredient-list li {
   display: flex;
-  justify-content: space-between;
-  font-size: 0.95rem;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-li::before {
-  content: "👉"; /* Un emoji como viñeta */
-  margin-right: 10px;
+.ingredient-list input[type="checkbox"] {
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent-yellow);
 }
 
-/* Párrafos (Sinopsis/Instrucciones) */
-p {
+.ingredient-list input[type="checkbox"]:checked + label {
+  text-decoration: line-through;
   color: var(--text-secondary);
-  font-size: 0.95rem;
-  margin-bottom: 1rem;
 }
 
-strong {
-  color: var(--text-primary);
+/* --- 6. Acciones y Botones de Tarjeta --- */
+.card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 15px;
 }
 
-/* Botón de Receta Completa */
 .recipe-btn {
   background-color: transparent;
   color: var(--accent-yellow);
@@ -215,20 +223,56 @@ strong {
   color: #000;
 }
 
-/* --- 5. Breakpoint para PC (Desktop) --- */
-/* Cuando la pantalla mide 768px o más */
+/* --- 7. Favoritos (Saved Matches) --- */
+.fav-card {
+  transition: transform 0.3s ease, border-color 0.3s ease;
+  min-width: 220px;
+  max-width: 300px;
+}
+
+.fav-card:hover {
+  transform: translateY(-5px);
+  border-color: white !important;
+  background: #2a2a2a;
+}
+
+/* --- 8. Media Queries (PC) --- */
 @media (min-width: 768px) {
-  body {
-    padding: 2rem;
-  }
+  body { padding: 2rem; }
   
-  /* Cambiamos el contenedor a fila (row) para tener 2 columnas */
   #results-container {
     flex-direction: row;
-    align-items: flex-start; /* Evita que las tarjetas tengan alturas raras */
+    align-items: flex-start;
   }
   
-  .card {
-    flex: 1; /* Cada tarjeta ocupa la mitad */
+  .card { flex: 1; }
+
+  .mood-group {
+    padding: 25px;
   }
+}
+
+.search-results-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  background: #222;
+  border-radius: 10px;
+  border: 1px solid #e50914;
+}
+
+.select-movie-btn {
+  background: transparent;
+  color: white;
+  border: 1px solid #444;
+  padding: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: 0.3s;
+}
+
+.select-movie-btn:hover {
+  background: #e50914;
+  border-color: #e50914;
 }

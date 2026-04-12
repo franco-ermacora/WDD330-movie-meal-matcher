@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,26 +9,62 @@
   <body>
     <header>
       <h1>🎬 Movie & Meal Matcher 🍽️</h1>
-      <p>¿No sabes qué ver ni qué comer? Nosotros decidimos por ti.</p>
+      <p>Don't know what to watch or eat? We decide for you.</p>
     </header>
 
     <main>
-        <div class="controls">
-    <h2>¿Qué tipo de noche quieres?</h2>
-    <div class="mood-container">
-      <button class="mood-btn" data-genre="28" data-category="Beef">💥 Acción y Carne</button>
-      <button class="mood-btn" data-genre="35" data-category="Dessert">😂 Comedia y Postre</button>
-      <button class="mood-btn" data-genre="27" data-category="Chicken">👻 Terror y Pollo</button>
-      <button class="mood-btn" data-genre="10749" data-category="Pasta">❤️ Romance y Pasta</button>
-      
-      <button id="get-match" class="random-btn">🎲 ¡Sorpréndeme! (Azar)</button>
-    </div>
-  </div>
+      <div class="search-box" style="margin-bottom: 20px; text-align: center;">
+        <input type="text" id="movie-search-input" placeholder="Search for a specific movie..." 
+              style="padding: 10px; border-radius: 20px; border: 1px solid #e50914; background: #1e1e1e; color: white; width: 80%; max-width: 400px;">
+        <button id="search-btn" class="mood-btn">🔍</button>
+      </div>
+
+      <div class="controls">
+        <h2>What's the vibe tonight?</h2>
+        
+        <div class="mood-group" style="margin-bottom: 30px;">
+          <h3>🎬 Live Action</h3>
+          <div class="mood-container">
+            <button class="mood-btn" data-genre="28" data-category="Beef" data-type="real">💥 Action</button>
+            <button class="mood-btn" data-genre="35" data-category="Dessert" data-type="real">😂 Comedy</button>
+            <button class="mood-btn" data-genre="27" data-category="Chicken" data-type="real">👻 Horror</button>
+            <button class="mood-btn" data-genre="10749" data-category="Pasta" data-type="real">❤️ Romance</button>
+            <button class="random-btn mood-btn-random" data-type="real" data-category="Seafood" style="margin-top: 10px;">🎲 Surprise Me!</button>
+          </div>
+        </div>
+
+        <div class="mood-group" style="margin-bottom: 30px;">
+          <h3>🎨 Animated</h3>
+          <div class="mood-container">
+            <button class="mood-btn" data-genre="28" data-category="Beef" data-type="animation">💥 Action</button>
+            <button class="mood-btn" data-genre="35" data-category="Dessert" data-type="animation">😂 Comedy</button>
+            <button class="mood-btn" data-genre="27" data-category="Chicken" data-type="animation">👻 Horror</button>
+            <button class="mood-btn" data-genre="10749" data-category="Pasta" data-type="animation">❤️ Romance</button>
+            <button class="random-btn mood-btn-random" data-type="animation" data-category="Pork" style="margin-top: 10px;">🎲 Surprise Me!</button>
+          </div>
+        </div>
+
+        <div class="mood-group">
+          <h3>🎌 Anime</h3>
+          <div class="mood-container">
+            <button class="mood-btn" data-genre="28" data-category="Beef" data-type="anime">💥 Action</button>
+            <button class="mood-btn" data-genre="35" data-category="Dessert" data-type="anime">😂 Comedy</button>
+            <button class="mood-btn" data-genre="10749" data-category="Pasta" data-type="anime">❤️ Romance</button>
+            <button class="random-btn mood-btn-random" data-type="anime" data-category="Lamb" style="margin-top: 10px;">🎲 Surprise Me!</button>
+          </div>
+        </div>
+      </div>
 
       <section id="results-container">
         <div id="movie-card" class="card"></div>
         <div id="meal-card" class="card"></div>
       </section>
+
+      <div id="favorites-section" style="margin-top: 50px; text-align: center;">
+        <h2>My Saved Matches</h2>
+        <div id="favorites-list" class="mood-container"></div>
+        <button id="clear-favorites" class="mood-btn" style="border-color: gray; margin-top: 20px;">Clear Favorites</button>
+      </div>
     </main>
 
     <script type="module" src="/src/main.js"></script>
